@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>申请已提交 - CDI4Car Dataset</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .thanks-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--color-bg) 0%, var(--color-bg-secondary) 100%);
+        }
+        .thanks-card {
+            max-width: 600px;
+            background: var(--color-card);
+            border-radius: var(--radius-lg);
+            padding: 60px 50px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            border: 1px solid var(--color-border);
+        }
+        .thanks-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+        }
+        .thanks-card h1 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: var(--color-text);
+        }
+        .thanks-card p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--color-text-secondary);
+            margin-bottom: 30px;
+        }
+        .thanks-info {
+            background: var(--color-bg-secondary);
+            padding: 20px;
+            border-radius: var(--radius-md);
+            text-align: left;
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--color-text-secondary);
+            margin-bottom: 30px;
+        }
+        .thanks-info strong {
+            color: var(--color-text);
+            display: block;
+            margin-bottom: 4px;
+        }
+        .btn-back {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--color-primary);
+            color: white;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .btn-back:hover {
+            background: var(--color-accent);
+            transform: translateY(-2px);
+        }
+        .email-tag {
+            display: inline-block;
+            background: var(--color-primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 600;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="thanks-container">
+        <div class="thanks-card">
+            <div class="thanks-icon">✓</div>
+            <h1>申请已成功提交！</h1>
+            <p>感谢您对 CDI4Car 数据集的关注。我们已收到您的申请，审核团队将尽快处理。</p>
+
+            <div class="thanks-info">
+                <strong>📧 审核流程</strong>
+                您的申请表已发送至数据集管理邮箱。我们将在 1-3 个工作日内审核并通过邮件回复。
+                <br><br>
+                <strong>🔗 下载链接</strong>
+                审核通过后，您将收到一封包含数据下载链接的邮件（含视频、GPS/IMU、标注文件）。
+                <br><br>
+                <strong>💬 紧急联系</strong>
+                如长时间未收到回复，请通过 GitHub Issues 联系我们或检查邮件垃圾箱。
+            </div>
+
+            <div style="margin-top: 30px;">
+                <a href="index.html" class="btn-back">← 返回数据集主页</a>
+            </div>
+
+            <div style="margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--color-border); font-size: 13px; color: var(--color-text-secondary);">
+                CDI4Car Dataset · Driver Behavior Intent Recognition Dataset
+            </div>
+        </div>
+    </div>
+</body>
+</html>

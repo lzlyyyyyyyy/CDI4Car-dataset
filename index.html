@@ -1,0 +1,860 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CDI4Car - 面向驾驶员行为意图识别研究的多视角、多模态、高同步实车数据集，基于 Jetson AGX Xavier 采集平台，覆盖高速/城市/乡村多场景，支持直行、换道、转弯等 5 类驾驶意图的识别研究。">
+    <meta name="keywords" content="CDI4Car, 驾驶员行为识别, 驾驶意图, 多模态数据集, Jetson AGX Xavier, GMSL 摄像头, IMU, GPS, 实车采集">
+    <title data-i18n="page_title">CDI4Car - 面向驾驶员行为意图识别的多视角多模态实车数据集</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                <div class="logo-mark">
+                    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="4" y="4" width="24" height="24" rx="4" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="11" cy="13" r="2" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="21" cy="13" r="2" stroke="currentColor" stroke-width="2"/>
+                        <path d="M8 22l2-5h12l2 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">CDI4Car</span>
+                    <span class="logo-sub">Driver Intent Dataset</span>
+                </div>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link" data-i18n="nav_home">首页</a></li>
+                <li><a href="#overview" class="nav-link" data-i18n="nav_overview">概览</a></li>
+                <li><a href="#details" class="nav-link" data-i18n="nav_details">数据集详情</a></li>
+                <li><a href="#download" class="nav-link" data-i18n="nav_download">申请</a></li>
+                <li><a href="#citation" class="nav-link" data-i18n="nav_citation">引用</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="lang-switch" id="langSwitch">
+                    <button class="lang-btn active" data-lang="en">EN</button>
+                    <button class="lang-btn" data-lang="zh" data-i18n="lang_zh">中</button>
+                </div>
+                <a href="#download" class="btn btn-primary btn-sm" data-i18n="nav_get_data">获取数据集</a>
+                <button class="nav-toggle" id="navToggle" aria-label="切换菜单">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <div class="hero-grid"></div>
+            <div class="hero-glow hero-glow-1"></div>
+            <div class="hero-glow hero-glow-2"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge" data-i18n="hero_badge">
+                <span class="badge-dot"></span data-i18n="hero_badge">
+                实车采集 · 多视角同步 · 驾驶意图识别
+            </div>
+            <h1 class="hero-title">
+                <span class="hero-title-line" data-i18n="hero_title_line">面向驾驶员行为意图识别的</span>
+                <span class="hero-title-gradient" data-i18n="hero_title_main">多视角多模态实车数据集</span>
+            </h1>
+            <p class="hero-subtitle" data-i18n="hero_subtitle">
+                CDI4Car 基于 Jetson AGX Xavier 搭建的高同步采集平台，以 4 路 GMSL 摄像头、GPS 与 10 轴 IMU
+                构建多模态同步数据；在高速、城市、乡村等真实场景下覆盖白天、黄昏、夜间多时段，形成 940 个
+                高质量驾驶行为样本，助力驾驶意图识别研究走向真实落地。
+            </p>
+            <div class="hero-actions">
+                <a href="#download" class="btn btn-primary btn-lg">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v14m0 0l-5-5m5 5l5-5M5 21h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span data-i18n="hero_apply">申请数据集</span>
+                </a>
+                <a href="#overview" class="btn btn-secondary btn-lg">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 2" stroke-linecap="round"/></svg>
+                    <span data-i18n="hero_learn">了解详情</span>
+                </a>
+            </div>
+            <div class="hero-stats" id="heroStats">
+                <div class="stat-card">
+                    <div class="stat-value" data-target="940">0</div>
+                    <div class="stat-unit" data-i18n="stat_unit_samples">个样本</div>
+                    <div class="stat-label" data-i18n="stat_label_samples">有效驾驶行为样本</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" data-target="4">0</div>
+                    <div class="stat-unit" data-i18n="stat_unit_cameras">路视角</div>
+                    <div class="stat-label" data-i18n="stat_label_cameras">GMSL 同步摄像头</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" data-target="5">0</div>
+                    <div class="stat-unit" data-i18n="stat_unit_intents">类意图</div>
+                    <div class="stat-label" data-i18n="stat_label_intents">直行 / 换道 / 转弯</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" data-target="30">0</div>
+                    <div class="stat-unit">fps</div>
+                    <div class="stat-label" data-i18n="stat_label_fps">720P 视频采集</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <span data-i18n="hero_scroll">向下滚动</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14m0 0l-6-6m6 6l6-6" stroke-linecap="round"/></svg>
+        </div>
+    </section>
+
+    <section class="section section-overview" id="overview">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag" data-i18n="overview_tag">OVERVIEW</div>
+                <h2 class="section-title" data-i18n="overview_title">为什么选择 CDI4Car</h2>
+                <p class="section-desc" data-i18n="overview_desc">一套聚焦真实驾驶意图、硬件同步采集、可复现研究的实车数据集</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M8 5v-2M16 5v-2"/></svg>
+                    </div>
+                    <h3 data-i18n="feature_multi_view_title">多视角视频</h3>
+                    <p data-i18n="feature_multi_view_desc">4 路 GMSL 摄像头同时采集舱内驾驶员面部、前向环境、左后侧与右后侧驾驶环境，覆盖驾驶任务关键视野。</p>
+                    <ul class="feature-tags">
+                        <li data-i18n="feature_multi_view_tag1">舱内驾驶员</li>
+                        <li data-i18n="feature_multi_view_tag2">前向环境</li>
+                        <li data-i18n="feature_multi_view_tag3">侧后盲区</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18" stroke-dasharray="2 2"/></svg>
+                    </div>
+                    <h3 data-i18n="feature_sync_title">硬件级同步</h3>
+                    <p data-i18n="feature_sync_desc">STM32 产生 30 Hz PWM 信号作为全局硬件触发源，配合软件时间戳对齐，实现多视角视频与车辆动态数据的高精度同步。</p>
+                    <ul class="feature-tags">
+                        <li data-i18n="feature_sync_tag1">STM32 PWM</li>
+                        <li data-i18n="feature_sync_tag2">30 Hz 触发</li>
+                        <li data-i18n="feature_sync_tag3">时间戳对齐</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="4"/></svg>
+                    </div>
+                    <h3 data-i18n="feature_modal_title">多模态融合</h3>
+                    <p data-i18n="feature_modal_desc">同步采集视频、GPS 定位与 10 轴 IMU 惯性测量数据，支持视觉 + 车辆状态融合的多模态意图识别算法研究。</p>
+                    <ul class="feature-tags">
+                        <li data-i18n="feature_modal_tag1">4 路视频</li>
+                        <li data-i18n="feature_modal_tag2">GPS 1 Hz</li>
+                        <li data-i18n="feature_modal_tag3">IMU 10 Hz</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <h3 data-i18n="feature_scene_title">真实场景覆盖</h3>
+                    <p data-i18n="feature_scene_desc">在高速公路、城市快速路、结构化城市道路及非结构化乡村道路等多种自然驾驶场景采集，并覆盖白天、黄昏、夜间多种光照。</p>
+                    <ul class="feature-tags">
+                        <li data-i18n="feature_scene_tag1">高速/城市/乡村</li>
+                        <li data-i18n="feature_scene_tag2">多光照时段</li>
+                        <li data-i18n="feature_scene_tag3">自然驾驶</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12l4 6-10 12H2L6 3zM8 7h8M8 11h8"/></svg>
+                    </div>
+                    <h3 data-i18n="feature_annotation_title">标注严谨</h3>
+                    <p data-i18n="feature_annotation_desc">以驾驶行为起始点前 5 秒固定窗口为样本，采用车道线检测与 IMU 航向角速度 / 横向加速度阈值结合人工校验，确保标签可靠性。</p>
+                    <ul class="feature-tags">
+                        <li data-i18n="feature_annotation_tag1">5 秒时间窗口</li>
+                        <li data-i18n="feature_annotation_tag2">多源自动判定</li>
+                        <li data-i18n="feature_annotation_tag3">人工校验</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg>
+                    </div>
+                    <h3 data-i18n="feature_reproduce_title">实车部署可复现</h3>
+                    <p data-i18n="feature_reproduce_desc">以 Jetson AGX Xavier 为核心，配合 FG96-8CH 采集板、Ubuntu 20.04、GStreamer、ROS、QT 界面，提供完整可复现的工程方案。</p>
+                    <ul class="feature-tags">
+                        <li data-i18n="feature_reproduce_tag1">Jetson AGX Xavier</li>
+                        <li data-i18n="feature_reproduce_tag2">ROS / GStreamer</li>
+                        <li data-i18n="feature_reproduce_tag3">QT 采集界面</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-details" id="details">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag" data-i18n="details_tag">DATASET DETAILS</div>
+                <h2 class="section-title" data-i18n="details_title">数据集详情</h2>
+                <p class="section-desc" data-i18n="details_desc">从硬件平台、采集方案到标注规范，完整了解 CDI4Car 的构建过程</p>
+            </div>
+
+            <div class="tabs">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab="scale" data-i18n="tab_scale">规模与统计</button>
+                    <button class="tab-btn" data-tab="sensors" data-i18n="tab_sensors">传感器与平台</button>
+                    <button class="tab-btn" data-tab="collection" data-i18n="tab_collection">采集方案</button>
+                    <button class="tab-btn" data-tab="annotation" data-i18n="tab_annotation">标注规范</button>
+                </div>
+                <div class="tab-panels">
+                    <div class="tab-panel active" data-panel="scale">
+                        <div class="scale-layout">
+                            <div class="scale-intro">
+                                <h3 data-i18n="scale_title">940 个有效驾驶行为样本</h3>
+                                <p data-i18n="scale_desc">数据集中共包含 940 个经过人工校验的有效驾驶行为样本，按驾驶意图划分为 5 个类别：直行、左换道、左转弯、右换道、右转弯，样本类别分布真实反映自然驾驶中的行为频率。</p>
+                                <div class="dist-cards">
+                                    <div class="dist-card">
+                                        <div class="dist-num">509</div>
+                                        <div class="dist-bar" style="--w:54.1%"></div>
+                                        <div class="dist-label" data-i18n="dist_lane_keep">直行 · 54.1%</div>
+                                    </div>
+                                    <div class="dist-card">
+                                        <div class="dist-num">161</div>
+                                        <div class="dist-bar" style="--w:17.1%"></div>
+                                        <div class="dist-label" data-i18n="dist_left_lc">左换道 · 17.1%</div>
+                                    </div>
+                                    <div class="dist-card">
+                                        <div class="dist-num">129</div>
+                                        <div class="dist-bar" style="--w:13.7%"></div>
+                                        <div class="dist-label" data-i18n="dist_right_lc">右换道 · 13.7%</div>
+                                    </div>
+                                    <div class="dist-card">
+                                        <div class="dist-num">72</div>
+                                        <div class="dist-bar" style="--w:7.7%"></div>
+                                        <div class="dist-label" data-i18n="dist_left_turn">左转弯 · 7.7%</div>
+                                    </div>
+                                    <div class="dist-card">
+                                        <div class="dist-num">69</div>
+                                        <div class="dist-bar" style="--w:7.3%"></div>
+                                        <div class="dist-label" data-i18n="dist_right_turn">右转弯 · 7.3%</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="scale-table-wrap">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th data-i18n="table_scale_col1">指标</th>
+                                            <th data-i18n="table_scale_col2">数值</th>
+                                            <th data-i18n="table_scale_col3">说明</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td data-i18n="scale_row1_col2">有效驾驶行为样本</td>
+                                            <td data-i18n="scale_row1_col2_val">940 个</td>
+                                            <td data-i18n="scale_row1_col3">经过人工校验</td>
+                                        </tr>
+                                        <tr>
+                                            <td data-i18n="scale_row2_col1">标注类别</td>
+                                            <td data-i18n="scale_row2_col2">5 类</td>
+                                            <td data-i18n="scale_row2_col3">直行 / 左换道 / 左转弯 / 右换道 / 右转弯</td>
+                                        </tr>
+                                        <tr>
+                                            <td data-i18n="scale_row3_col1">视频通道数</td>
+                                            <td data-i18n="scale_row3_col2">4 路</td>
+                                            <td data-i18n="scale_row3_col3">舱内 + 前向 + 左后 + 右后</td>
+                                        </tr>
+                                        <tr>
+                                            <td data-i18n="scale_row4_col1">视频分辨率 / 帧率</td>
+                                            <td>720P · 30 fps</td>
+                                            <td data-i18n="scale_row4_col3">GMSL 摄像头硬件同步</td>
+                                        </tr>
+                                        <tr>
+                                            <td data-i18n="scale_row5_col1">单样本时长</td>
+                                            <td data-i18n="scale_row5_col2">5 s 固定窗口</td>
+                                            <td data-i18n="scale_row5_col3">行为起始点前 5 秒</td>
+                                        </tr>
+                                        <tr>
+                                            <td data-i18n="scale_row6_col1">GPS 采样率</td>
+                                            <td>1 Hz</td>
+                                            <td data-i18n="scale_row6_col3">车辆位置信息</td>
+                                        </tr>
+                                        <tr>
+                                            <td data-i18n="scale_row7_col1">IMU 采样率</td>
+                                            <td>10 Hz</td>
+                                            <td data-i18n="scale_row7_col3">10 轴惯性测量</td>
+                                        </tr>
+                                        <tr>
+                                            <td data-i18n="scale_row8_col1">道路场景</td>
+                                            <td data-i18n="scale_row8_col2">4 类</td>
+                                            <td data-i18n="scale_row8_col3">高速 / 城市快速路 / 结构化城市道路 / 乡村</td>
+                                        </tr>
+                                        <tr>
+                                            <td data-i18n="scale_row9_col1">光照时段</td>
+                                            <td data-i18n="scale_row9_col2">3 类</td>
+                                            <td data-i18n="scale_row9_col3">白天 / 黄昏 / 夜间</td>
+                                        </tr>
+                                        <tr>
+                                            <td data-i18n="scale_row10_col1">存储格式</td>
+                                            <td>MP4 + CSV</td>
+                                            <td data-i18n="scale_row10_col3">H.264 视频 + CSV 结构化数据</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-panel" data-panel="sensors">
+                        <div class="sensors-grid">
+                            <div class="sensor-card">
+                                <div class="sensor-header">
+                                    <div class="sensor-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="3"/></svg>
+                                    </div>
+                                    <h3 data-i18n="sensor_cam_title">GMSL 摄像头 × 4</h3>
+                                </div>
+                                <ul class="sensor-spec">
+                                    <li><span data-i18n="sensor_interface">接口</span><strong data-i18n="sensor_interface_val">GMSL · FG96-8CH 采集板</strong></li>
+                                    <li><span data-i18n="sensor_resolution">分辨率</span><strong>1280 × 720</strong></li>
+                                    <li><span data-i18n="sensor_framerate">帧率</span><strong>30 fps</strong></li>
+                                    <li><span data-i18n="sensor_fov">视场角</span><strong data-i18n="sensor_fov_val">100° 超宽视场</strong></li>
+                                    <li><span data-i18n="sensor_positions">视角布置</span><strong data-i18n="sensor_positions_val">舱内 / 前向 / 左后 / 右后</strong></li>
+                                    <li><span data-i18n="sensor_sync">同步方式</span><strong data-i18n="sensor_sync_val">STM32 PWM 30 Hz 硬件触发</strong></li>
+                                    <li><span data-i18n="sensor_encoding">编码</span><strong data-i18n="sensor_encoding_val">H.264 硬件加速</strong></li>
+                                </ul>
+                            </div>
+                            <div class="sensor-card">
+                                <div class="sensor-header">
+                                    <div class="sensor-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="10" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M6 6l-1.5-1.5M19.5 19.5L18 18M6 18l-1.5 1.5M19.5 4.5L18 6"/></svg>
+                                    </div>
+                                    <h3 data-i18n="sensor_gps_title">GPS 定位</h3>
+                                </div>
+                                <ul class="sensor-spec">
+                                    <li><span data-i18n="sensor_samplerate">采样率</span><strong>1 Hz</strong></li>
+                                    <li><span data-i18n="sensor_interface">接口</span><strong>USB</strong></li>
+                                    <li><span data-i18n="sensor_data">数据</span><strong data-i18n="sensor_gps_data_val">经度 / 纬度 / 速度</strong></li>
+                                    <li><span data-i18n="sensor_antenna">天线位置</span><strong data-i18n="sensor_antenna_val">车顶</strong></li>
+                                    <li><span data-i18n="sensor_gps_usage">用途</span><strong data-i18n="sensor_gps_usage_val">车辆行驶轨迹记录</strong></li>
+                                </ul>
+                            </div>
+                            <div class="sensor-card">
+                                <div class="sensor-header">
+                                    <div class="sensor-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                    </div>
+                                    <h3 data-i18n="sensor_imu_title">10 轴 IMU</h3>
+                                </div>
+                                <ul class="sensor-spec">
+                                    <li><span data-i18n="sensor_samplerate">采样率</span><strong>10 Hz</strong></li>
+                                    <li><span data-i18n="sensor_interface">接口</span><strong>USB</strong></li>
+                                    <li><span data-i18n="sensor_accelerometer">加速度计</span><strong data-i18n="sensor_3axis">3 轴</strong></li>
+                                    <li><span data-i18n="sensor_gyroscope">陀螺仪</span><strong data-i18n="sensor_3axis">3 轴</strong></li>
+                                    <li><span data-i18n="sensor_magnetometer">磁力计</span><strong data-i18n="sensor_3axis">3 轴</strong></li>
+                                    <li><span data-i18n="sensor_barometer">气压计</span><strong data-i18n="sensor_1axis">1 轴</strong></li>
+                                    <li><span data-i18n="sensor_imu_usage">用途</span><strong data-i18n="sensor_imu_usage_val">驾驶运动状态 / 转弯检测</strong></li>
+                                </ul>
+                            </div>
+                            <div class="sensor-card">
+                                <div class="sensor-header">
+                                    <div class="sensor-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h4"/></svg>
+                                    </div>
+                                    <h3 data-i18n="sensor_jetson_title">Jetson AGX Xavier 核心</h3>
+                                </div>
+                                <ul class="sensor-spec">
+                                    <li><span data-i18n="sensor_core">核心处理单元</span><strong>NVIDIA Jetson AGX Xavier</strong></li>
+                                    <li><span data-i18n="sensor_os">操作系统</span><strong>Ubuntu 20.04</strong></li>
+                                    <li><span data-i18n="sensor_video">视频流框架</span><strong data-i18n="sensor_video_val">GStreamer + 硬件加速</strong></li>
+                                    <li><span data-i18n="sensor_imu_gps">IMU / GPS</span><strong data-i18n="sensor_imu_gps_val">ROS 接收与发布</strong></li>
+                                    <li><span data-i18n="sensor_gui">GUI</span><strong data-i18n="sensor_gui_val">QT 图形化界面</strong></li>
+                                    <li><span data-i18n="sensor_power">供电</span><strong data-i18n="sensor_power_val">车载电源统一供电</strong></li>
+                                    <li><span data-i18n="sensor_trigger">触发源</span><strong data-i18n="sensor_trigger_val">STM32 30 Hz PWM 信号</strong></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-panel" data-panel="collection">
+                        <div class="collection-layout">
+                            <div class="collection-text">
+                                <h3 data-i18n="collection_title">硬件部署与采集流程</h3>
+                                <p data-i18n="collection_desc">整套采集平台以 Jetson AGX Xavier 为核心，通过 FG96-8CH 信息采集板连接 4 路 GMSL 摄像头，
+                                同步接入 USB GPS 与 10 轴 IMU，由车载电源统一供电。STM32 微控制器产生 30 Hz PWM 信号作为全局硬件触发源，
+                                保证多视角视频与车辆动态数据在时间上严格对齐。</p>
+
+                                <div class="deploy-grid">
+                                    <div class="deploy-item">
+                                        <div class="deploy-icon">🧍</div>
+                                        <h4 data-i18n="deploy_cabin">舱内摄像头</h4>
+                                        <p data-i18n="deploy_cabin_desc">布置于车厢内部，聚焦驾驶员面部与上半身，捕获驾驶过程中的头部姿态、表情与视线方向等细微变化。</p>
+                                    </div>
+                                    <div class="deploy-item">
+                                        <div class="deploy-icon">🚗</div>
+                                        <h4 data-i18n="deploy_forward">前向摄像头</h4>
+                                        <p data-i18n="deploy_forward_desc">布置于车厢内部前挡区域，以 100° 超宽视场记录前方车道、车辆、交通标志等驾驶环境信息。</p>
+                                    </div>
+                                    <div class="deploy-item">
+                                        <div class="deploy-icon">↙️</div>
+                                        <h4 data-i18n="deploy_left">左后侧摄像头</h4>
+                                        <p data-i18n="deploy_left_desc">安装于左侧后视镜下方，100° 超宽视场覆盖左后方盲区，捕获换道 / 转弯时的关键视野信息。</p>
+                                    </div>
+                                    <div class="deploy-item">
+                                        <div class="deploy-icon">↘️</div>
+                                        <h4 data-i18n="deploy_right">右后侧摄像头</h4>
+                                        <p data-i18n="deploy_right_desc">安装于右侧后视镜下方，100° 超宽视场覆盖右后方盲区，与左后摄像头对称布置形成双向侧后视野。</p>
+                                    </div>
+                                    <div class="deploy-item">
+                                        <div class="deploy-icon">📡</div>
+                                        <h4 data-i18n="deploy_gps">GPS 天线</h4>
+                                        <p data-i18n="deploy_gps_desc">布置于车顶，以 1 Hz 频率记录车辆行驶轨迹，为场景划分与地图回放提供定位依据。</p>
+                                    </div>
+                                    <div class="deploy-item">
+                                        <div class="deploy-icon">⚡</div>
+                                        <h4 data-i18n="deploy_stm32">STM32 触发控制</h4>
+                                        <p data-i18n="deploy_stm32_desc">以 30 Hz PWM 信号作为全局硬件同步触发，配合软件时间戳对齐，保障多视角视频与 IMU/GPS 数据同步。</p>
+                                    </div>
+                                </div>
+
+                                <h3 style="margin-top:40px;" data-i18n="stack_title">软件栈与采集流程</h3>
+                                <div class="steps">
+                                    <div class="step">
+                                        <div class="step-num">01</div>
+                                        <div class="step-content">
+                                            <h4 data-i18n="step_trigger">硬件触发信号</h4>
+                                            <p data-i18n="step_trigger_desc">STM32 微控制器产生 30 Hz PWM 方波，作为 4 路摄像头与 IMU 采样的全局同步信号。</p>
+                                        </div>
+                                    </div>
+                                    <div class="step">
+                                        <div class="step-num">02</div>
+                                        <div class="step-content">
+                                            <h4 data-i18n="step_gstreamer">GStreamer 视频采集</h4>
+                                            <p data-i18n="step_gstreamer_desc">4 路 GMSL 视频流通过 GStreamer 接入 Jetson AGX Xavier，经硬件加速实时显示并编码保存。</p>
+                                        </div>
+                                    </div>
+                                    <div class="step">
+                                        <div class="step-num">03</div>
+                                        <div class="step-content">
+                                            <h4 data-i18n="step_ros">ROS 接收车辆数据</h4>
+                                            <p data-i18n="step_ros_desc">通过 ROS 节点接收 GPS（1 Hz）与 10 轴 IMU（10 Hz）数据，并以统一时间戳发布。</p>
+                                        </div>
+                                    </div>
+                                    <div class="step">
+                                        <div class="step-num">04</div>
+                                        <div class="step-content">
+                                            <h4 data-i18n="step_qt">QT 界面集中控制</h4>
+                                            <p data-i18n="step_qt_desc">基于 QT 的图形化界面提供实时视频预览、传感器状态监控、一键启动与停止采集操作。</p>
+                                        </div>
+                                    </div>
+                                    <div class="step">
+                                        <div class="step-num">05</div>
+                                        <div class="step-content">
+                                            <h4 data-i18n="step_scenario">多场景实车采集</h4>
+                                            <p data-i18n="step_scenario_desc">在高速公路、城市快速路、城市道路、乡村道路等多种场景，白天、黄昏、夜间多时段进行实车采集。</p>
+                                        </div>
+                                    </div>
+                                    <div class="step">
+                                        <div class="step-num">06</div>
+                                        <div class="step-content">
+                                            <h4 data-i18n="step_storage">时间戳对齐与存储</h4>
+                                            <p data-i18n="step_storage_desc">以硬件触发为主、软件时间戳为辅，完成多模态数据的时间对齐，以 MP4 + CSV 格式批量存储。</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-panel" data-panel="annotation">
+                        <div class="annotation-layout">
+                            <div class="annotation-text">
+                                <h3 data-i18n="ann_title">驾驶意图标注规范</h3>
+                                <p data-i18n="ann_desc">采用<strong>固定时间窗口法</strong>进行样本划分与标注：以驾驶行为的起始点为锚点，取行为起始点前 5 秒的窗口数据作为一个样本；
+                                行为起始点通过多源自动判别与人工校验相结合的方式确定，以保证标签的一致性与可信度。</p>
+                            </div>
+                            <div class="annotation-cards">
+                                <div class="ann-card">
+                                    <div class="ann-header">
+                                        <span class="ann-index">A</span>
+                                        <h4 data-i18n="ann_lane">换道行为起始点</h4>
+                                    </div>
+                                    <p data-i18n="ann_lane_desc">基于实时<strong>车道线检测</strong>结果判断车辆是否开始横向偏离车道中心；当车辆横向偏移超过阈值并持续一定时间时，标记换道起始点。</p>
+                                    <ul>
+                                        <li data-i18n="ann_lane_check1">车道线像素偏移 > 阈值</li>
+                                        <li data-i18n="ann_lane_check2">持续时间 ≥ 0.5 s</li>
+                                        <li data-i18n="ann_lane_check3">前后视频帧人工复核</li>
+                                    </ul>
+                                </div>
+                                <div class="ann-card">
+                                    <div class="ann-header">
+                                        <span class="ann-index">B</span>
+                                        <h4 data-i18n="ann_turn">转弯行为起始点</h4>
+                                    </div>
+                                    <p data-i18n="ann_turn_desc">利用 10 轴 IMU 的<strong data-i18n="sensor_yaw_rate">航向角速度 (yaw rate)</strong> 与<strong data-i18n="sensor_lateral_acc">横向加速度</strong>进行阈值判定，当两者同时超过阈值并保持稳定趋势时标记转弯起始点。</p>
+                                    <ul>
+                                        <li data-i18n="ann_turn_check1">|yaw rate| > 阈值</li>
+                                        <li data-i18n="ann_turn_check2">|横向加速度| > 阈值</li>
+                                        <li data-i18n="ann_turn_check3">前后人工复核</li>
+                                    </ul>
+                                </div>
+                                <div class="ann-card">
+                                    <div class="ann-header">
+                                        <span class="ann-index">C</span>
+                                        <h4 data-i18n="ann_window">5 秒固定时间窗口</h4>
+                                    </div>
+                                    <p data-i18n="ann_window_desc">以行为起始点 <code>t<sub>start</sub></code> 为锚点，取窗口 <code>[t<sub>start</sub> − 5 s, t<sub>start</sub>]</code> 的多模态数据作为一个意图识别样本，为意图预判任务提供标准输入。</p>
+                                    <ul>
+                                        <li data-i18n="ann_window1">4 路同步视频</li>
+                                        <li data-i18n="ann_window2">GPS 定位序列</li>
+                                        <li data-i18n="ann_window3">IMU 惯性测量</li>
+                                    </ul>
+                                </div>
+                                <div class="ann-card">
+                                    <div class="ann-header">
+                                        <span class="ann-index">D</span>
+                                        <h4 data-i18n="ann_intents">5 类驾驶意图</h4>
+                                    </div>
+                                    <p data-i18n="ann_intents_desc">结合车道线检测、IMU 信号与人工复核结果，将每个样本标注为以下 5 类驾驶意图之一，供多视角 / 多模态意图识别模型训练与评估。</p>
+                                    <ul>
+                                        <li><strong>Lane Keep</strong> · 直行</li>
+                                        <li><strong>Left / Right Lane Change</strong></li>
+                                        <li><strong>Left / Right Turn</strong></li>
+                                    </ul>
+                                </div>
+                                <div class="ann-card">
+                                    <div class="ann-header">
+                                        <span class="ann-index">E</span>
+                                        <h4 data-i18n="ann_auto">多源自动判定</h4>
+                                    </div>
+                                    <p data-i18n="ann_auto_desc">综合 4 路视频中的车道线信息、前向车辆轨迹与 IMU / GPS 运动状态，以启发式规则自动产生候选起始点，减少人工标注负担。</p>
+                                    <ul>
+                                        <li data-i18n="ann_auto1">车道线检测</li>
+                                        <li data-i18n="ann_auto2">航向角速度阈值</li>
+                                        <li data-i18n="ann_auto3">横向加速度阈值</li>
+                                    </ul>
+                                </div>
+                                <div class="ann-card">
+                                    <div class="ann-header">
+                                        <span class="ann-index">F</span>
+                                        <h4 data-i18n="ann_verify">人工校验</h4>
+                                    </div>
+                                    <p data-i18n="ann_verify_desc">所有候选起始点及其类别都由多名标注员进行交叉核查，剔除争议、模糊或误触发样本，最终形成 940 个高质量样本。</p>
+                                    <ul>
+                                        <li data-i18n="ann_verify1">多标注员交叉检查</li>
+                                        <li data-i18n="ann_verify2">视频回放逐帧确认</li>
+                                        <li data-i18n="ann_verify3">类别一致性复核</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="class-table-wrap" style="margin-top:32px;">
+                                <h3 style="margin-bottom:20px;" data-i18n="class_summary">类别数量一览</h3>
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th data-i18n="table_class">类别</th>
+                                            <th data-i18n="table_en_label">英文标签</th>
+                                            <th data-i18n="table_count">样本数</th>
+                                            <th data-i18n="table_ratio">占比</th>
+                                            <th data-i18n="table_criterion">主要判定依据</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong data-i18n="class_lane_keep">直行</strong></td>
+                                            <td>Lane Keep</td>
+                                            <td>509</td>
+                                            <td>54.1%</td>
+                                            <td data-i18n="class_lane_keep_criterion">车道居中 + 近零航向角速度</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong data-i18n="class_left_change">左换道</strong></td>
+                                            <td>Left Lane Change</td>
+                                            <td>161</td>
+                                            <td>17.1%</td>
+                                            <td data-i18n="class_left_change_criterion">车道线检测 + 横向偏移</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong data-i18n="class_right_change">右换道</strong></td>
+                                            <td>Right Lane Change</td>
+                                            <td>129</td>
+                                            <td>13.7%</td>
+                                            <td data-i18n="class_right_change_criterion">车道线检测 + 横向偏移</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong data-i18n="class_left_turn">左转弯</strong></td>
+                                            <td>Left Turn</td>
+                                            <td>72</td>
+                                            <td>7.7%</td>
+                                            <td data-i18n="class_left_turn_criterion">IMU 航向角速度 + 横向加速度</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong data-i18n="class_right_turn">右转弯</strong></td>
+                                            <td>Right Turn</td>
+                                            <td>69</td>
+                                            <td>7.3%</td>
+                                            <td data-i18n="class_right_turn_criterion">IMU 航向角速度 + 横向加速度</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-download" id="download">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag" data-i18n="download_tag">APPLY</div>
+                <h2 class="section-title" data-i18n="download_title">申请 CDI4Car 数据集</h2>
+                <p class="section-desc" data-i18n="download_desc">学术研究用途免费开放，提交申请后审核通过，我们将通过邮件发送下载链接</p>
+            </div>
+
+            <div class="download-layout">
+                <div class="download-info">
+                    <div class="license-card">
+                        <h3 data-i18n="license_title">许可协议</h3>
+                        <div class="license-option">
+                            <div class="license-head">
+                                <span class="license-tag license-free" data-i18n="license_free_tag">学术研究</span>
+                                <strong data-i18n="license_free_price">免费</strong>
+                            </div>
+                            <p data-i18n="license_free_desc">用于非商业研究、论文发表与教学目的。请通过下方申请流程并签署学术使用协议。</p>
+                        </div>
+                        <div class="license-option">
+                            <div class="license-head">
+                                <span class="license-tag license-commercial" data-i18n="license_commercial_tag">商业使用</span>
+                                <strong data-i18n="license_commercial_price">按需协商</strong>
+                            </div>
+                            <p data-i18n="license_commercial_desc">用于企业内部研发、产品方案或商业演示，在申请表中选择商业使用，我们将与您联系。</p>
+                        </div>
+                        <div class="notice">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01" stroke-linecap="round"/></svg>
+                            <span data-i18n="license_notice">下载前请阅读完整的使用条款与隐私声明，严禁二次分发、转售或以其他方式批量对外分享原始数据。</span>
+                        </div>
+                    </div>
+
+                    <div class="file-list">
+                        <h3 data-i18n="file_list_title">数据集内容</h3>
+                        <div class="file-item">
+                            <div class="file-info">
+                                <div class="file-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+                                </div>
+                                <div>
+                                    <div class="file-name" data-i18n="file_full_name">完整数据集 · Full Package</div>
+                                    <div class="file-meta" data-i18n="file_full_meta">940 个样本 · 4 路同步视频 + GPS + IMU + 标注文件 · 申请后通过邮件发送下载链接</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="download-form" id="downloadForm">
+                    <h3 data-i18n="form_title">数据集申请</h3>
+                    <p class="form-hint" data-i18n="form_hint1">本数据集基于 MIT 协议开源，用于研究与教学。请填写以下申请表，审核通过后将通过邮件发送完整数据集下载链接。</p>
+                    <p class="form-hint" style="font-size: 12px; margin-top: 8px; padding: 8px 12px; background: #f0f7ff; border-radius: 6px; color: #1a56db;">
+                        📝 <strong data-i18n="form_tip">温馨提示：</strong><span data-i18n="form_tip_desc">提交申请后将跳转到感谢页面，申请表会自动发送到管理邮箱。审核通过后，您将收到下载链接。</span>
+                    </p>
+
+                    <form action="https://formsubmit.co/zhongpanzhu@gmail.com" method="POST" id="accessForm">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="hidden" name="_subject" value="CDI4Car Dataset Access Request">
+                        <input type="hidden" name="_next" value="thanks.html">
+
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label data-i18n="form_name">姓名 <span class="req">*</span></label>
+                                <input type="text" name="name" required placeholder="请输入您的姓名" data-i18n-placeholder="form_name_placeholder">
+                            </div>
+                            <div class="form-field">
+                                <label data-i18n="form_institution">所属机构 <span class="req">*</span></label>
+                                <input type="text" name="institution" required placeholder="高校 / 研究所 / 企业" data-i18n-placeholder="form_institution_placeholder">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label data-i18n="form_email">邮箱 <span class="req">*</span></label>
+                                <input type="email" name="email" required placeholder="建议使用机构邮箱" data-i18n-placeholder="form_email_placeholder">
+                            </div>
+                            <div class="form-field">
+                                <label data-i18n="form_country">国家 / 地区 <span class="req">*</span></label>
+                                <select name="country" required>
+                                    <option value="" data-i18n="form_country_default">请选择</option>
+                                    <option data-i18n="form_country_cn">中国大陆</option>
+                                    <option data-i18n="form_country_hk">中国香港</option>
+                                    <option data-i18n="form_country_tw">中国台湾</option>
+                                    <option data-i18n="form_country_us">美国</option>
+                                    <option data-i18n="form_country_uk">英国</option>
+                                    <option data-i18n="form_country_de">德国</option>
+                                    <option data-i18n="form_country_jp">日本</option>
+                                    <option data-i18n="form_country_sg">新加坡</option>
+                                    <option data-i18n="form_country_other">其他</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label data-i18n="form_role">职位 / 身份</label>
+                            <input type="text" name="role" placeholder="如：博士研究生 / 算法工程师" data-i18n-placeholder="form_role_placeholder">
+                        </div>
+
+                        <div class="form-field">
+                            <label data-i18n="form_usage">使用用途 <span class="req">*</span></label>
+                            <div class="radio-group">
+                                <label class="radio"><input type="radio" name="usage" value="academic" required> <span data-i18n="form_usage_academic">学术研究 / 论文</span></label>
+                                <label class="radio"><input type="radio" name="usage" value="education" > <span data-i18n="form_usage_education">教学 / 课程</span></label>
+                                <label class="radio"><input type="radio" name="usage" value="enterprise"> <span data-i18n="form_usage_enterprise">企业内部研究</span></label>
+                                <label class="radio"><input type="radio" name="usage" value="commercial"> <span data-i18n="form_usage_commercial">商业产品</span></label>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label data-i18n="form_description">研究方向 / 使用场景描述 <span class="req">*</span></label>
+                            <textarea name="description" required rows="3" placeholder="请简要描述您的研究方向、使用计划与预期产出等（不少于 20 字）" data-i18n-placeholder="form_description_placeholder"></textarea>
+                        </div>
+
+                        <label class="agree">
+                            <input type="checkbox" name="agree" required>
+                            <span data-i18n="form_agree">我已阅读并同意 <a href="LICENSE" target="_blank">MIT 开源协议</a>，承诺仅在合法合规场景下使用数据，不进行二次分发、转售或以其他方式公开分享原始数据。</span>
+                        </label>
+
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-linejoin="round"/></svg>
+                            <span data-i18n="form_submit">提交申请</span>
+                        </button>
+                        <p class="form-footer" data-i18n="form_footer">提交后，申请表将自动发送到数据集管理邮箱。通常在 1-3 个工作日内审核并回复下载链接。</p>
+                    </form>
+
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-citation" id="citation">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag" data-i18n="citation_tag">CITATION</div>
+                <h2 class="section-title" data-i18n="citation_title">如何引用 CDI4Car</h2>
+                <p class="section-desc" data-i18n="citation_desc">若您在研究中使用了本数据集，请按以下方式引用</p>
+            </div>
+
+            <div class="citation-layout">
+                <div class="citation-text">
+                    <h3 data-i18n="citation_subtitle">论文与数据集</h3>
+                    <p data-i18n="citation_text">CDI4Car 数据集及其采集平台的详细设计已在论文中公开。使用本数据集时请同时引用论文与数据集条目，
+                    以便研究社区溯源与复现。</p>
+                    <ul class="citation-actions">
+                        <li><a href="#" class="btn btn-outline btn-sm" data-i18n="citation_pdf">论文 PDF</a></li>
+                        <li><a href="#" class="btn btn-outline btn-sm" data-i18n="citation_arxiv">arXiv</a></li>
+                        <li><a href="#" class="btn btn-outline btn-sm" data-i18n="citation_bibtex">BibTeX</a></li>
+                    </ul>
+                </div>
+                <div class="citation-box">
+                    <div class="citation-head">
+                        <span>BibTeX</span>
+                        <button class="copy-btn" id="copyBtn" aria-label="复制引用">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="icon-copy"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>
+                            <span id="copyBtnText" data-i18n="citation_copy">复制</span>
+                        </button>
+                    </div>
+<pre><code id="bibtexCode">@inproceedings{cdi4car2025,
+  title     = {CDI4Car: A Multi-View and Multi-Modal
+               Real-Driving Dataset for Driver
+               Intention Recognition},
+  author    = {Author, First and Author, Second and
+               Author, Third and Others},
+  booktitle = {Proceedings of the IEEE/CVF Conference
+               on Computer Vision and Pattern Recognition
+               (CVPR)},
+  year      = {2025}
+}
+
+@dataset{cdi4car-dataset,
+  title  = {CDI4Car: Real-Driving Dataset for
+            Driver Intent Recognition},
+  author = {CDI4Car Team},
+  year   = {2025},
+  url    = {https://cdi4car.example.org},
+  note   = {Accessed: 2025-10-01}
+}</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="nav-logo">
+                        <div class="logo-mark">
+                            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="4" y="4" width="24" height="24" rx="4" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="11" cy="13" r="2" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="21" cy="13" r="2" stroke="currentColor" stroke-width="2"/>
+                                <path d="M8 22l2-5h12l2 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="logo-text">
+                            <span class="logo-title">CDI4Car</span>
+                            <span class="logo-sub">Driver Intent Dataset</span>
+                        </div>
+                    </div>
+                    <p data-i18n="footer_desc">面向驾驶员行为意图识别研究的多视角多模态实车数据集，基于 Jetson AGX Xavier 平台构建，助力真实场景下的驾驶意图感知研究。</p>
+                </div>
+                <div class="footer-cols">
+                    <div class="footer-col">
+                        <h4 data-i18n="footer_col1_title">数据集</h4>
+                        <ul>
+                            <li><a href="#overview" data-i18n="footer_overview">概览</a></li>
+                            <li><a href="#details" data-i18n="footer_details">详情</a></li>
+                            <li><a href="#download" data-i18n="footer_apply">申请</a></li>
+                            <li><a href="#citation" data-i18n="footer_citation">引用</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4 data-i18n="footer_col2_title">支持</h4>
+                        <ul>
+                            <li><a href="#" data-i18n="footer_docs">使用文档</a></li>
+                            <li><a href="#" data-i18n="footer_papers">论文与报告</a></li>
+                            <li><a href="#" data-i18n="footer_feedback">提交反馈</a></li>
+                            <li><a href="#" data-i18n="footer_contact">联系我们</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4 data-i18n="footer_col3_title">联系</h4>
+                        <ul>
+                            <li data-i18n="footer_contact_apply">申请审核：zhongpanzhu@gmail.com</li>
+                            <li data-i18n="footer_contact_support">技术支持：zhongpanzhu@gmail.com</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-i18n="footer_copyright">&copy; 2025 CDI4Car Team. 本数据集遵循学术开放协议发布，所有商标归其各自所有者。</p>
+                <div class="footer-links">
+                    <a href="#" data-i18n="footer_terms">使用条款</a>
+                    <a href="#" data-i18n="footer_privacy">隐私政策</a>
+                    <a href="#" data-i18n="footer_data_policy">数据协议</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="i18n.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
